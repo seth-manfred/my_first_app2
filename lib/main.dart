@@ -11,17 +11,7 @@ class CardApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Profile')),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: ProfileCard(
-            name: 'Amina Ngo',
-            role: 'Farmer, Mbalmayo',
-            phone: '+237 6 00 00 00 00',
-          ),
-        ),
-      ),
+      home: const PatientList(),
     );
   }
 }
@@ -67,6 +57,42 @@ class ProfileCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class Patient {
+  const Patient(this.name, this.ward);
+  final String name;
+  final String ward;
+}
+
+class PatientList extends StatelessWidget {
+  const PatientList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const patients = [
+      Patient('Jean Mballa', 'Pediatrics'),
+      Patient('Marie Atangana', 'Maternity'),
+      Patient('Paul Nkodo', 'Emergency'),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Patients')),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: patients.length,
+        itemBuilder: (context, index) {
+          final p = patients[index];
+          return Card(
+            child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.person)),
+              title: Text(p.name),
+              subtitle: Text(p.ward),
+            ),
+          );
+        },
       ),
     );
   }
